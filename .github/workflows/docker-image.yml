@@ -1,0 +1,21 @@
+name: Docker React CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build development Docker image
+        run: docker build -t rgjr/docker-react -f Dockerfile.dev .
+
+      - name: Run React tests
+        run: docker run -e CI=true rgjr/docker-react npm run test

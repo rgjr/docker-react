@@ -15,7 +15,7 @@ function App() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Testing Travis
+          Testing Github Actions
         </a>
       </header>
     </div>
